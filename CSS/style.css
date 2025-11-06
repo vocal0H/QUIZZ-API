@@ -1,0 +1,216 @@
+/* ========== RESET ========== */
+/* Supprime les marges et paddings par défaut des navigateurs, et applique box-sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== STYLE GÉNÉRAL DU BODY ET DU CONTENEUR ========== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Police moderne */
+  background-color: #202020; /* Fond sombre pour l'ensemble de la page */
+  color: #000; /* Texte par défaut noir (pas visible ici car container est blanc) */
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px; /* Largeur max du bloc principal */
+  margin: 40px auto; /* Centré horizontalement avec un espace en haut/bas */
+background-image: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+  padding: 30px 40px;
+  border-radius: 12px; /* Coins arrondis */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15); /* Ombre portée douce */
+}
+
+/* ========== STYLE DU FORMULAIRE ========== */
+form {
+  display: flex;
+  flex-direction: column; /* Affiche les éléments du formulaire verticalement */
+  gap: 25px; /* Espace entre chaque élément */
+}
+
+form h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+label {
+  font-weight: 600;
+  color: #222;
+}
+
+select {
+  padding: 8px 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border-color 0.3s ease; /* Effet fluide quand on clique */
+}
+
+select:focus {
+  border-color: #059669; /* Vert quand on clique */
+}
+
+button[type="submit"] {
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 18px;
+  background-color: #059669; /* Vert */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #047a4a; /* Vert plus foncé au survol */
+}
+
+/* ========== CONTENEUR DU QUIZ ========== */
+#quiz-container {
+  margin-top: 20px;
+  background-color: red;
+}
+
+/* Permet de cacher des éléments */
+.hidden {
+  display: none;
+}
+
+/* ========== STYLE DES QUESTIONS ========== */
+.question-container {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question-container p {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+
+
+
+
+.buttons button:hover {
+  background-color: #2980b9; /* Bleu au survol */
+}
+
+/* ========== AFFICHAGE DES RÉSULTATS ========== */
+.results {
+  text-align: center;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.results h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.results p {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+#restart-btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+   background-color: #059669; /* Vert */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#restart-btn:hover {
+  background-color: #dc2626; /* Rouge plus foncé au survol */
+}
+
+/* ========== RESPONSIVE POUR MOBILE ========== */
+@media (max-width: 600px) {
+  .container {
+    margin: 20px 10px;
+    padding: 20px;
+  }
+
+  .buttons {
+    flex-direction: column; /* Les boutons sont empilés verticalement */
+  }
+
+  .buttons button {
+    width: 100%; /* Chaque bouton prend toute la largeur */
+  }
+}
+
+/* ========== STYLE AMÉLIORÉ DES QUESTIONS (RÉPÉTÉ) ========== */
+.question-container {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.question-container p {
+  font-size: 20px;
+  color: #111827;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* ========== STYLE AMÉLIORÉ DES BOUTONS DE RÉPONSE ========== */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.buttons button {
+    background-color: #059669; /* Vert */
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+/* Effet hover sur boutons */
+.buttons button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px); /* Légère élévation */
+}
+
+/* ========== RESPONSIVE (RÉPÉTÉ POUR MOBILE) ========== */
+@media (max-width: 600px) {
+  .question-container {
+    padding: 20px;
+  }
+
+  .buttons button {
+    font-size: 15px;
+    padding: 10px 15px;
+  }
+}
+
+/* ========== ANIMATION FADE-IN (optionnelle) ========== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

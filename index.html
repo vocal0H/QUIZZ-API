@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr"> 
+<head>
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Permet un affichage responsive sur mobile -->
+  <title>Quiz </title> 
+
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Conteneur central de l'application -->
+
+
+  <div class="container"> 
+    <!-- Écran de démarrage avec le formulaire de configuration -->
+    <div id="start-screen">
+      <form id="quizConfigForm" autocomplete="off">
+        
+        <h1> Quiz </h1>
+        <!-- Choix du nombre de questions -->
+        <label for="amount">Nombre de questions :</label>
+        <select id="amount" name="amount" required>
+          <option value="5">5</option>
+          <option value="10" selected>10</option> <!-- Option par défaut -->
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+
+        <!-- Choix de la catégorie (remplie dynamiquement avec JS) -->
+        <label for="category">Catégorie :</label>
+        <select id="category" name="category"></select>
+
+        <!-- Choix de la difficulté -->
+        <label for="difficulty">Difficulté :</label>
+        <select id="difficulty" name="difficulty">
+          <option value="">Toutes difficultés</option> <!-- Option vide = toutes -->
+          <option value="easy">Facile</option>
+          <option value="medium">Moyen</option>
+          <option value="hard">Difficile</option>
+        </select>
+
+        <!-- Choix du type de question -->
+        <label for="type">Type :</label>
+        <select id="type" name="type">
+          <option value="">Tous types</option> <!-- Vide = tous -->
+          <option value="boolean">Vrai/Faux</option>
+          <option value="multiple">Choix multiples</option>
+        </select>
+
+        <!-- Bouton pour lancer le quiz -->
+        <button type="submit">Démarrer le quiz</button>
+      </form>
+    </div>
+
+    <!-- Conteneur du quiz (caché au départ avec .hidden) -->
+    <div id="quiz-container" class="hidden"></div>
+
+  </div>
+
+  <!-- Lien vers le script principal JavaScript -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
